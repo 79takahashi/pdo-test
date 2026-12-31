@@ -1,0 +1,16 @@
+compose.yamlの展開|docker compose config
+
+起動|docker compose up -d
+再ビルドして起動|docker compose up -d --build
+停止|docker compose stop
+再開|docker compose start
+ログ確認|docker compose logs -f
+コンテナ一覧|docker compose ps
+終了・コンテナ削除|docker compose down
+終了・コンテナ、ボリューム削除|docker compose down -v
+ターミナルへのアクセス|docker compose exec ContainerName bash
+
+mysqlにrootでログイン|mysql -uroot -p
+UserNameというユーザー名のすべての('%')アクセスからすべての権限と権限の譲渡権限を剥奪|REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'UserName'@'%';
+UserNameにdbName内の各テーブルへのGrant|GRANT SELECT, INSERT, UPDATE, DELETE ON dbName.* TO 'UserName'@'%';
+UserNameユーザーの作成|CREATE USER 'UserName'@'%' IDENTIFIED BY 'Password';

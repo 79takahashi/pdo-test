@@ -1,0 +1,43 @@
+services:
+  # PHP + Apache
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ../src:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # MySQL
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD} #MYSQL_PASSWORD MYSQL_USERを登録すると自動で登録したDBでのDDLが実行可能なユーザーになってしまう
+    volumes:
+      - db_data:/var/lib/mysql
+      - ../setup/:/setup/:ro #↓のため、一般ユーザからアクセスできる箇所にマウントします。
+      - ../setup/init-mkusr.sh:/docker-entrypoint-initdb.d/10-mkusr.sh:ro #初期化スクリプトはrootではなくmysqlユーザで実行されます。
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db_data:

@@ -1,0 +1,4 @@
+FROM mysql:8.4
+
+RUN microdnf install -y gettext && microdnf clean all
+# mysqlイメージのパッケージ管理ツールmicrodnfを使ってgettextをインストールすることで、envsubstコマンドを利用可能にします。envsubstは環境変数を置換するためのツールです。
