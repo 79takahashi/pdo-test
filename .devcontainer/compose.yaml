@@ -5,7 +5,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ../src:/var/www/html
+      - ../src:/var/www
     environment:
       DB_HOST: db
       DB_PORT: 3306

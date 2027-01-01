@@ -33,7 +33,7 @@ if (
     respond(400, ['error' => 'Invalid username, password, or point.']);
 }
 
-require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../../db.php';
 
 try {
     $pdo = user_db();
