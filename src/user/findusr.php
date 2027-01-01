@@ -21,7 +21,7 @@ if ($id === false || $id === null || $id < 1) {
     respond(400, ['error' => 'Invalid id.']);
 }
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../db.php';
 
 try {
     $pdo = user_db();

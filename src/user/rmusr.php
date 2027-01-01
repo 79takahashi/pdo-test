@@ -22,7 +22,7 @@ if ($id === false || $id === null || $id < 1 || !is_string($password) || $passwo
     respond(400, ['error' => 'Invalid id or password.']);
 }
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../db.php';
 
 try {
     $pdo = user_db();
